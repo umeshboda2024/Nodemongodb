@@ -1,0 +1,44 @@
+<form action="/CreateData">
+  <input type="hidden" name="id" placeholder="Enter your name" value="<%= edata ? edata._id:'' %>"  /> <br /> 
+
+  <input type="text" name="name" placeholder="Enter your name" value="<%= edata ? edata.name : '' %>"  /> <br />
+  <br />
+  <input type="text" name="surname" placeholder="Enter your Surname" value="<%= edata ? edata.surname : '' %>" />
+  <br />
+  <br />
+  <input type="number" name="age" placeholder="Enter your age"  value="<%= edata ? edata.age : '' %>"  />
+  <br />
+  <br />
+  <button type="submit">Submit</button>
+</form>
+
+<table border="1">
+      <tr>
+            <th>Name</th>
+            <th>Surname</th>
+            <th>Age</th>
+            <th>Delete</th>
+            <th>Edit</th>
+      </tr>
+      <% data.map((i,index) =>{
+        %>
+           <tr>
+            <td><%= i.name%></td>
+            <td><%= i.surname%></td>
+            <td><%= i.age%></td>
+            <td>
+           <button>
+            <a href="/DeleteData/<%=i._id%>">Delete</a>
+           </button>
+           </td>
+             <td>
+           <button>
+            <a href="/Editdata/<%=i._id%>">Edit</a>
+           </button>
+           </td>
+           </tr>
+        <%
+      })
+      %>
+ 
+</table>
